@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>CCA BANK - Accueil</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <span>CCA BANK</span>
+        <nav>
+            <ul>
+                <li><a href="index.html">Accueil</a></li>
+                <li><a href="#compte">Compte</a></li>
+                <li><a href="#transaction">Transaction</a></li>
+                <li><a href="#historique">Historique</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="container">
+        <section id="compte">
+            <h1>Tableau de Bord</h1>
+            <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+                <div class="card" style="flex: 1; min-width: 250px;">
+                    <h3>Solde Actuel</h3>
+                    <p id="solde-montant" style="font-size: 2rem; color: var(--primary); font-weight: bold;">0 FCFA</p>
+                </div>
+                <div class="card" style="flex: 1; min-width: 250px;">
+                    <h3>Dernier Revenu</h3>
+                    <p id="dernier-revenu" style="color: var(--success); font-weight: bold;">+ 0 FCFA</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="transaction">
+            <div style="display: flex; gap: 20px; flex-wrap: wrap;">
+                <div class="card" style="flex: 1; min-width: 300px;">
+                    <h4>Effectuer un transfert</h4>
+                    <form id="form-transfert">
+                        <label>Numero de compte</label>
+                        <input type="text" id="t-numero" placeholder="Numero de compte" required>
+                        <label>Nom du beneficiait :</label>
+                        <input type="text" id="t-nom" placeholder="Nom du destinataire" required>
+                        <label>Montant (FCFA) :</label>
+                        <input type="number" id="t-montant" placeholder="Ex: 500" required>
+                        <button type="submit">Valider le transfert</button>
+                    </form>
+                </div>
+
+                <div class="card" style="flex: 1; min-width: 300px;">
+                    <h4>Effectuer un retrait</h4>
+                    <form id="form-retrait">
+                        <label>Montant :</label>
+                        <input type="number" id="r-montant" placeholder="Montant à retirer" required>
+                        <button type="submit" style="background-color: #d63031;">Confirmer le retrait</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section id="historique">
+            <h2>Historique des operations</h2>
+            <div class="card" style="overflow-x: auto;">
+                <table style="width: 100%; border-collapse: collapse;">
+                    <thead>
+                        <tr style="text-align: left; background: var(--light);">
+                            <th style="padding: 12px;">Date</th>
+                            <th style="padding: 12px;">Type / Beneficiaire</th>
+                            <th style="padding: 12px;">Montant</th>
+                        </tr>
+                    </thead>
+                    <tbody id="liste-historique">
+                        </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
